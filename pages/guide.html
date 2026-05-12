@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#debfc2",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary-fixed": "#3a0915",
+                        "inverse-primary": "#debfc2",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#70343e",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e5bad4",
+                        "surface-container-low": "#f5f3f1",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "inverse-surface": "#30302f",
+                        "on-primary-container": "#765e61",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#574144",
+                        "surface": "#fbf9f7",
+                        "on-surface-variant": "#4f4445",
+                        "surface-container-highest": "#e4e2e0",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffd8ee",
+                        "tertiary-container": "#ffd6ed",
+                        "surface-container": "#efedec",
+                        "surface-container-high": "#e9e8e6",
+                        "background": "#fbf9f7",
+                        "primary-container": "#fadadd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d3d52",
+                        "outline-variant": "#d2c3c4",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-tertiary-fixed": "#2d1225",
+                        "on-primary-fixed": "#281719",
+                        "outline": "#807475",
+                        "surface-tint": "#70585b",
+                        "on-secondary-container": "#7a3c46",
+                        "secondary": "#8c4b55",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#76546a",
+                        "surface-bright": "#fbf9f7",
+                        "surface-dim": "#dbdad8",
+                        "surface-variant": "#e4e2e0",
+                        "secondary-container": "#feaab6",
+                        "primary": "#70585b",
+                        "secondary-fixed-dim": "#ffb2bc",
+                        "on-tertiary-container": "#7c596f",
+                        "primary-fixed": "#fbdbde"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "2rem",
+                        "lg": "4rem",
+                        "container-max": "1280px",
+                        "xs": "0.5rem",
+                        "xl": "8rem",
+                        "sm": "1rem",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "h2": ["Noto Serif"],
+                        "button": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "h1": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h3": ["1.75rem", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "h2": ["2.5rem", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "button": ["0.875rem", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-caps": ["0.75rem", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "h1": ["3.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["1.125rem", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ritual-card:hover .card-blur {
+            opacity: 1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .rose-gold-gradient {
+            background: linear-gradient(135deg, #fbdbde 0%, #debfc2 100%);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -20px;
+            width: 1px;
+            background: #d2c3c4;
+        }
+        .step-line:last-child::after {
+            display: none;
+        }
+         /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Hamburger icon animation */
+    .ham-bar {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #1c1917;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    #hamburger.is-open .bar1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    #hamburger.is-open .bar2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #hamburger.is-open .bar3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+        /* Horizontal filter scroll on mobile */
+        @media (max-width: 767px) {
+            .filter-sidebar { display: flex; flex-direction: row; overflow-x: auto; gap: 1.5rem; padding-bottom: 0.75rem; scrollbar-width: none; }
+            .filter-sidebar::-webkit-scrollbar { display: none; }
+            .filter-sidebar > div { min-width: 180px; }
+            .filter-sidebar .border-t { border-top: none; padding-top: 0; border-left: 1px solid #d2c3c4; padding-left: 1.5rem; }
+        }
+        
+        /* Responsive hero section fixes */
+        @media (max-width: 768px) {
+            .h-\[819px\] {
+                height: 60vh;
+                min-height: 520px;
+            }
+            .font-h1.text-h1 {
+                font-size: 2.5rem !important;
+            }
+            .font-h2.text-h2 {
+                font-size: 1.8rem !important;
+            }
+            .px-8 {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+            .gap-gutter {
+                gap: 1.25rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .h-\[819px\] {
+                height: 70vh;
+                min-height: 480px;
+            }
+            .absolute.bottom-0.left-0.p-10 {
+                padding: 1.25rem;
+            }
+            .p-10 {
+                padding: 1.25rem;
+            }
+            .text-h3 {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        /* Glass panel for header */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Fix for sticky sidebar on mobile */
+        @media (max-width: 1023px) {
+            .sticky {
+                position: relative;
+                top: 0;
+            }
+        }
+        
+        /* Better touch targets on mobile */
+        @media (max-width: 768px) {
+            button, .group\/link {
+                min-height: 44px;
+            }
+            .gap-6 {
+                gap: 1rem;
+            }
+            .rounded-3xl.p-12 {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+
+<!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="search.html">
+            Search
+          </a>
+
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">
+            About
+          </a>
+
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="#">
+            Account
+          </a>
+
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="#">
+            Cart
+          </a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <button class="hover:opacity-80 transition-opacity p-1" aria-label="Search">
+              <span class="material-symbols-outlined" style="font-size:20px;">search</span>
+            </button>
+
+
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul
+          class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">
+              Shop
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">
+              Explore
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="about.html">
+              About
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">
+              Guide
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">
+              Contact
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="#">
+              Cart
+            </a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="#">
+              Account
+            </a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+
+<main class="pt-20 md:pt-24">
+    <!-- Hero Section - Fully responsive -->
+    <section class="relative h-[60vh] min-h-[520px] md:h-[819px] flex items-center justify-center overflow-hidden bg-surface-container-low">
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="A serene, high-end skincare setting with soft natural morning light filtering through linen curtains. The scene is minimalist, featuring a single elegant glass bottle on a marble surface, surrounded by gentle ripples of water. The color palette is composed of soft ivory, pale pinks, and warm beiges, evoking a sense of clinical luxury and intentional wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzIGtTsoV2dKPEjy91c50yzTZWP2rg7kHxK5hOAtIxKDAX5fhO7CoRq1-Vvs4-HUY4bqjmeSAFYRj7ZUsl667NEYh4nx8G0DZocksF2PbN5gV7CxdeSBiGdO3o7YaGay-thopVPtAeRpqaf9smIRfUIBEVgiH2eDY_U-wu9l6SjFPRo95JXMJnWkEQUIISKBaLgkEyl6wPjoLZYZF0VrFTkvDQnoYlMCxCUm_S3zviWQf4U47g6L2mvmyl2mqeivu8X2RBnU81rg"/>
+        </div>
+        <div class="relative z-10 max-w-4xl text-center px-5 sm:px-6">
+            <span class="font-label-caps text-secondary tracking-[0.3em] uppercase block mb-4 md:mb-6 text-xs md:text-sm">Intentional Skincare</span>
+            <h1 class="font-h1 text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-h1 text-primary mb-6 md:mb-8 leading-tight">The Art of the Ritual</h1>
+            <p class="font-body-lg text-base sm:text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed px-2">
+                Beyond individual products lies the transformative power of the ritual. We bridge clinical dermatology with soulful practice to reveal your skin's innate luminosity.
+            </p>
+            <div class="mt-8 md:mt-12 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 px-4 sm:px-0">
+                <button class="rose-gold-gradient px-6 sm:px-8 md:px-10 py-3 md:py-4 font-button text-secondary rounded-full shadow-lg shadow-primary-container/20 hover:scale-105 transition-transform text-sm md:text-base">Explore Rituals</button>
+                <button class="bg-white/80 backdrop-blur border border-outline-variant px-6 sm:px-8 md:px-10 py-3 md:py-4 font-button text-primary rounded-full hover:bg-surface transition-colors text-sm md:text-base">Our Philosophy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ritual Categories: Bento Grid -->
+    <section class="py-12 md:py-xl max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-4">
+            <div>
+                <h2 class="font-h2 text-3xl sm:text-4xl lg:text-h2 text-primary mb-3 md:mb-4">Curated Protocols</h2>
+                <p class="text-on-surface-variant max-w-md text-sm sm:text-base">Select your skin's primary focus to discover a guided treatment journey tailored by our experts.</p>
+            </div>
+            <span class="font-label-caps text-outline border-b border-outline-variant pb-2 text-xs">4 Signature Journeys</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 lg:gap-gutter">
+            <!-- Morning Glow -->
+            <div class="md:col-span-7 group relative overflow-hidden rounded-xl bg-white aspect-[4/3] md:aspect-[16/10] border border-outline-variant/30 transition-all hover:shadow-xl hover:shadow-primary-container/10">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A bright and airy morning scene featuring a woman with radiant, glowing skin. She is delicately applying a vitamin C serum in a minimalist, sun-drenched bathroom with soft peach accents and white marble. The lighting is ethereal and high-key, highlighting the dewy texture of her skin and the high-end glass packaging of the product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlYreqapt2rgWE4rQUrFblQFUOCK3nEmQ8_94G3ud-g0ThxrVB5yNiIKXx7p8oqgqKHU4IDo-KvNqTcE6xxhsn0NntY9n4Isz2OXVE9vHLC3_5pOFAQZubKBKlIhkXNeeKkb4EY6h1ypxtfmhGTebVKpZjOt7Jwrd79wLgjvhp3lXnods4vhWwcHC8oEALxA9r9nvGfujFZSNYjOnkIcv0mP2NI2neYqAFhBE8m5PtGuk6YsLLGJFPetJU63GqI6eSYbu1_H7lgA"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-5 sm:p-6 md:p-8 lg:p-10 text-white">
+                    <span class="bg-secondary-container/90 text-on-secondary-container px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold tracking-widest uppercase mb-3 inline-block">Radiance</span>
+                    <h3 class="font-h3 text-xl sm:text-2xl md:text-h3 mb-1 md:mb-2">The Morning Glow</h3>
+                    <p class="opacity-80 font-body-md text-xs sm:text-sm max-w-xs mb-4 md:mb-6">Awaken and protect with antioxidant-rich layers for a luminous finish.</p>
+                    <span class="flex items-center gap-2 font-button text-[10px] md:text-xs uppercase tracking-widest group-hover:gap-4 transition-all">View Protocol <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                </div>
+            </div>
+            <!-- Evening Restore -->
+            <div class="md:col-span-5 group relative overflow-hidden rounded-xl bg-white aspect-square border border-outline-variant/30 transition-all hover:shadow-xl hover:shadow-primary-container/10">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A moody, sophisticated evening setting with deep plum and soft rose lighting. A selection of premium retinol serums and night creams sit on a dark wooden tray next to a silk sleeping mask. The atmosphere is quiet, meditative, and luxurious, focusing on the concept of nighttime repair and anti-aging restoration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvU6h03QVH1SToVsJOb79U0OZFLcUumxUUwZCRU5BSj0cqBm51iP7_kzkbbjDV4XkOfxEvc3QclWcUCaAdCBuCUG5nDnrLybB9FCTv-dWwJnO662wXxx37GIkcw9LAn1lAgsxb_vyg9UOVmhUDXT1JfBohuFWXwm226pcgA7zkGaAk3RorSKy_Eh0HpRnn9yYoj8XYLDG0s165CQ8x3CzV1aWQKNlgQn7pR9ZgL8c8c95qqTI52CD8xqDyRfZXWT1f4Ua7jKkgTQ"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-5 sm:p-6 md:p-8 lg:p-10 text-white">
+                    <span class="bg-tertiary-container/90 text-on-tertiary-container px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold tracking-widest uppercase mb-3 inline-block">Anti-Aging</span>
+                    <h3 class="font-h3 text-xl sm:text-2xl md:text-h3 mb-1 md:mb-2">The Evening Restore</h3>
+                    <p class="opacity-80 font-body-md text-xs sm:text-sm max-w-xs mb-4 md:mb-6">Repairing treatments that work with your circadian rhythm.</p>
+                    <span class="flex items-center gap-2 font-button text-[10px] md:text-xs uppercase tracking-widest group-hover:gap-4 transition-all">View Protocol <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                </div>
+            </div>
+            <!-- Deep Hydration -->
+            <div class="md:col-span-5 group relative overflow-hidden rounded-xl bg-white aspect-square border border-outline-variant/30 transition-all hover:shadow-xl hover:shadow-primary-container/10">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of translucent, water-based skincare products including a hyaluronic acid mist and a rich cream. The background features macro shots of water droplets and cool blue-toned glass. The lighting is soft and diffused, creating a sense of intense hydration, moisture-locking, and clinical purity in a high-end lab aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGLuL8IpKL86xv0jaO1_TjSwjVXS9g9fUItHHyb73DtPvfh99YdMMOTrLB67SVinV4IqRuoKh-SmF_OZOAmYz8Pe37AOisO5-rdFJW8rTGPO2Yxpq85CLz7N3-CkFX-BiDPVGXI8HWAjIMvmeY9AwMjB9iekEhdpEvYfwYNbhD305lS7uNInUjODrcENpAu88t6vD9Zm-WT6uQnGTHZ241beoHPF_YeTA0Yx22RTY-d0i_Xa7XMuauk-hCPKTlkpivhp2fuLgx9g"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-5 sm:p-6 md:p-8 lg:p-10 text-white">
+                    <span class="bg-primary-container/90 text-on-primary-container px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold tracking-widest uppercase mb-3 inline-block">Dry Skin</span>
+                    <h3 class="font-h3 text-xl sm:text-2xl md:text-h3 mb-1 md:mb-2">The Deep Hydration</h3>
+                    <p class="opacity-80 font-body-md text-xs sm:text-sm max-w-xs mb-4 md:mb-6">Multi-level moisture infusion for plump, resilient texture.</p>
+                    <span class="flex items-center gap-2 font-button text-[10px] md:text-xs uppercase tracking-widest group-hover:gap-4 transition-all">View Protocol <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                </div>
+            </div>
+            <!-- Clarifying Protocol -->
+            <div class="md:col-span-7 group relative overflow-hidden rounded-xl bg-white aspect-[4/3] md:aspect-[16/10] border border-outline-variant/30 transition-all hover:shadow-xl hover:shadow-primary-container/10">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist and clean clinical setting featuring botanical elements like tea tree leaves and clay textures. The scene focuses on a clarifying mask and balancing toner displayed on a white textured ceramic surface. The lighting is precise and bright, emphasizing the clean, medicinal grade efficacy and soothing properties of the products." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjtAO1XhmWNSJdFaGOf6R--n4x_klaWPjFJwj1d6MxaOGA8HQzegD3Yha-CgRr3BJ0DWs6uUSYRf49kl0gDElbkXyggGklRshRT-Q2DMT_2PkyqnUb1m9SunatMq1wAw15pmc4FARx-3jcRGhSewUMZHrY0iGg0Yn5Zv_Oy0KT-q49tZnKdfTN-sMoQOcKMK4v0PdrIvnSFTUvKBUr_ywgTD3A-ND5MdxkDpVnL0s2sevETc5vB94A1e-4cS_E2bgKNc3LNbeOFA"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-5 sm:p-6 md:p-8 lg:p-10 text-white">
+                    <span class="bg-on-tertiary-container/90 text-tertiary-fixed px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold tracking-widest uppercase mb-3 inline-block">Blemish-Prone</span>
+                    <h3 class="font-h3 text-xl sm:text-2xl md:text-h3 mb-1 md:mb-2">The Clarifying Protocol</h3>
+                    <p class="opacity-80 font-body-md text-xs sm:text-sm max-w-xs mb-4 md:mb-6">Balancing active botanical acids to refine and clear pores.</p>
+                    <span class="flex items-center gap-2 font-button text-[10px] md:text-xs uppercase tracking-widest group-hover:gap-4 transition-all">View Protocol <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Callout Section (already responsive) -->
+    <section class="py-12 md:py-lg bg-surface-container-low border-y border-outline-variant/20">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+            <div class="inline-block mb-8 md:mb-10">
+                <span class="material-symbols-outlined text-secondary text-4xl md:text-5xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            </div>
+            <h3 class="font-h2 text-2xl sm:text-3xl md:text-4xl text-secondary mb-6 md:mb-8 italic px-2">"Skin health is not about finding one 'miracle' product, but about the rhythmic sequence of application that respects the skin barrier's biological needs."</h3>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border border-primary-fixed-dim">
+                    <img class="w-full h-full object-cover" data-alt="Professional headshot of a female dermatologist with a kind, expert expression. She has clear, glowing skin and is wearing a clean white lab coat in a modern, brightly lit clinical office. The aesthetic is clean, professional, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5AZD4d0xUbjimYi__3hFeryDksMjvqYy3P92izgd_7owzuOsltIw3mIOSdvk2NExVzwVDAvvP2OJxB5GG3jiKr-STaWIhR5qqC1ZSdEW4-eVGOi7dM3iK3WhDHvKlbncIm62WXusbGs7YTur330WrAy5GHR7EXYk9RJy1Xqc8kaXVr3gUQQhDR5Xgcq5sJ5hzWTbwilpDqbPdWMa4p08mgff1-RHU8SOLOcFepfp-7iv_78-S0PCE6iVaOU0mH-FYDdUOsSqOAg"/>
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-primary text-sm md:text-base">Dr. Elena Valli</p>
+                    <p class="text-[10px] md:text-xs text-on-surface-variant font-label-caps uppercase tracking-wider">Chief Medical Advisor, Mayaa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step-by-Step Guide: Responsive adjustment -->
+    <section class="py-12 md:py-xl bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start">
+                <div class="lg:sticky lg:top-28">
+                    <span class="font-label-caps text-secondary tracking-widest mb-3 md:mb-4 block text-xs">Featured Guide</span>
+                    <h2 class="font-h1 text-3xl sm:text-4xl md:text-5xl lg:text-h1 text-primary mb-6 md:mb-8">The Evening Restore</h2>
+                    <p class="text-on-surface-variant text-base md:text-lg mb-8 md:mb-12 leading-relaxed">A three-phase protocol designed to maximize cellular turnover while reinforcing the moisture barrier. Recommended for age-prevention and structural firming.</p>
+                    <div class="p-6 md:p-8 rounded-xl bg-surface-container-low border border-outline-variant/40">
+                        <h4 class="font-h3 text-xl md:text-2xl text-secondary mb-4">Long-term Benefits</h4>
+                        <ul class="space-y-3 md:space-y-4">
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span><span class="text-on-surface-variant text-sm md:text-base">42% increase in collagen synthesis over 12 weeks.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span><span class="text-on-surface-variant text-sm md:text-base">Visible reduction in fine lines and pigmentation.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span><span class="text-on-surface-variant text-sm md:text-base">Improved dermal density and structural elasticity.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-12 md:space-y-16 lg:space-y-20">
+                    <!-- Phase 1 -->
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16"><div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full rose-gold-gradient flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">1</div>
+                        <div><span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Prep</span><h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">The Double Cleanse</h3><p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Begin with our <span class="text-secondary italic">Botanical Oil Melt</span> to dissolve pollutants, followed by the <span class="text-secondary italic">pH-Balanced Silk Milk</span> to purify without stripping natural lipids.</p>
+                        <div class="flex gap-3 md:gap-4 overflow-x-auto pb-4"><div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl p-3 md:p-4 border border-outline-variant/20 hover:border-secondary transition-colors"><img class="w-full h-28 md:h-40 object-cover rounded-lg mb-3 md:mb-4" data-alt="Minimalist luxury skincare bottle of cleansing oil. The bottle is made of frosted amber glass with a clean white label and silver pump. It sits on a stack of white linen towels in a serene, high-end spa setting with soft, ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaybakz8MR45LCGuF7SRjkdO2ZVoVeJlkzfFiVk26lAd6or8YLXdzq2ENCnssL5mkMh11_XxRPBLVIby9PPB4F18x_SvkBjh0c2C3OsTdM2h0RwxrxG6c1p8Z2yiaqUvL_KBhUGB7xO1GlfhHfciXhXY4CU-3XJj8n7Gi00sTIrZ7mZ_KA3lvQaUhuFPVt8PVUWGU9eTMiZAcGWUry46x-7zyZ0fY2AllpzJwb-12rYlfqJyQJW6IfgvBoHxs3vGUKfIzqpWepzg"/><p class="text-xs font-bold text-primary mb-0.5">Botanical Oil Melt</p><p class="text-[9px] md:text-[10px] text-outline uppercase tracking-tight">$64.00</p></div></div></div>
+                    </div>
+                    <!-- Phase 2 -->
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16"><div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full rose-gold-gradient flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">2</div>
+                        <div><span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Treatment</span><h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Targeted Renewal</h3><p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Apply 3 drops of the <span class="text-secondary italic">Retinol Complex 0.5%</span> onto completely dry skin. Wait 5 minutes for absorption to allow bioactive molecules to penetrate the dermal layer.</p>
+                        <div class="flex gap-3 md:gap-4 overflow-x-auto pb-4"><div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl p-3 md:p-4 border border-outline-variant/20 hover:border-secondary transition-colors"><img class="w-full h-28 md:h-40 object-cover rounded-lg mb-3 md:mb-4" data-alt="High-end skincare serum bottle with a glass dropper. The serum is a translucent milky white color, and the bottle is clear glass with rose gold metallic detailing. It is artistically placed on a block of white marble with soft, rosy background lighting and deep plum shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIkKFHzC8a6HlyeZ54dYobL5BhLQO5Kxs3qIUmA9a2cySlGjfUFMJU4bKXwr5laZ-4FeKZIqZ7VAMlRvBlTVNcDrzm0c3G-B_8BVxJ7ywcBInvTE3RbXFRp8kGkbA2DLMpbqPSOVSv-P3qYJ5oqrjrfgi1yfN5dssLw_9TARzCfYRrQGyslusdir-2L8o-yb8YHfE5E6Nh3FHIUl4kzUBtrBsolfQf6H1exusUUd-iZQmStZfAJBKHN-mbCoxvpr-xmQOwqurY5A"/><p class="text-xs font-bold text-primary mb-0.5">Retinol Complex 0.5%</p><p class="text-[9px] md:text-[10px] text-outline uppercase tracking-tight">$112.00</p></div></div></div>
+                    </div>
+                    <!-- Phase 3 -->
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16"><div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full rose-gold-gradient flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">3</div>
+                        <div><span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Lock-In</span><h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Lipid Barrier Seal</h3><p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Finish with the <span class="text-secondary italic">Ceramide Envelopment Cream</span>. Press the cream firmly into the skin using palms to seal in active ingredients and prevent transepidermal water loss.</p>
+                        <div class="flex gap-3 md:gap-4 overflow-x-auto pb-4"><div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl p-3 md:p-4 border border-outline-variant/20 hover:border-secondary transition-colors"><img class="w-full h-28 md:h-40 object-cover rounded-lg mb-3 md:mb-4" data-alt="A thick, luxurious white face cream inside a heavy white ceramic jar with a rose gold lid. The cream has a visible swirl texture, indicating its richness. The jar is set against a background of soft beige fabric folds with elegant, diffused lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-opDTs9eHkpAKUzlB4rEksKupvHM6GGFFqFPTs8yVpzL8l8Ss98F8V4T24dR6wWMM9n9R_R9MgP8JWPaxvkSY8pxf15w9F7yktJ4rT-NeklPBHj6sh07Xuc36H9Ij_yJHq_ajJPj7JwY_MZdAPdw-lvx0spMhgb1Kpr_zlvTouEpbdNZ-USBJq5o5wPcE7iFpBo5wvwox72F8QDxLxSXZEvVEQ8m0b5n4voEW4YfTUFpdTxXe-ukf0mUSfm4ybpM6_LQO8kVQcA"/><p class="text-xs font-bold text-primary mb-0.5">Ceramide Cream</p><p class="text-[9px] md:text-[10px] text-outline uppercase tracking-tight">$88.00</p></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ritual Benefits Section -->
+    <section class="py-12 md:py-xl bg-stone-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none"><svg class="w-full h-full text-rose-300 fill-current" viewBox="0 0 400 400"><path d="M200 0C310.5 0 400 89.5 400 200S310.5 400 200 400 0 310.5 0 200 89.5 0 200 0Z"></path></svg></div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 relative z-10">
+            <div class="text-center mb-12 md:mb-20"><span class="font-label-caps text-rose-300 tracking-[0.3em] md:tracking-[0.4em] uppercase block mb-3 md:mb-4 text-xs">The Cumulative Effect</span><h2 class="font-h2 text-3xl sm:text-4xl lg:text-h2 mb-4 md:mb-6">Why Ritual Matters</h2><p class="text-stone-400 max-w-xl mx-auto text-sm md:text-base px-2">Consistency in sequence leads to cellular memory. Our clinical trials show that following these protocols increases efficacy by 3x compared to sporadic product use.</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12"><div class="p-6 md:p-10 border border-stone-800 rounded-xl hover:bg-stone-800/50 transition-colors"><span class="material-symbols-outlined text-rose-300 text-3xl md:text-4xl mb-4 md:mb-6">science</span><h4 class="font-h3 text-xl md:text-2xl mb-3 md:mb-4 text-rose-100">Optimized pH</h4><p class="text-stone-400 font-body-md text-sm md:text-base leading-relaxed">Our rituals maintain a perfect 5.5 acidic mantle, ensuring your skin's defense system remains impenetrable to environmental stressors.</p></div>
+            <div class="p-6 md:p-10 border border-stone-800 rounded-xl hover:bg-stone-800/50 transition-colors"><span class="material-symbols-outlined text-rose-300 text-3xl md:text-4xl mb-4 md:mb-6">spa</span><h4 class="font-h3 text-xl md:text-2xl mb-3 md:mb-4 text-rose-100">Layering Synergy</h4><p class="text-stone-400 font-body-md text-sm md:text-base leading-relaxed">Each product is formulated to 'prime' the skin for the next, increasing ingredient bioavailability and deep-tissue absorption.</p></div>
+            <div class="p-6 md:p-10 border border-stone-800 rounded-xl hover:bg-stone-800/50 transition-colors"><span class="material-symbols-outlined text-rose-300 text-3xl md:text-4xl mb-4 md:mb-6">psychology</span><h4 class="font-h3 text-xl md:text-2xl mb-3 md:mb-4 text-rose-100">Tactile Ritual</h4><p class="text-stone-400 font-body-md text-sm md:text-base leading-relaxed">The physical act of the massage techniques included in our guides reduces cortisol levels, directly impacting inflammatory skin markers.</p></div></div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-12 md:py-xl bg-surface">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+            <div class="bg-primary-container/20 rounded-2xl md:rounded-3xl p-8 md:p-12 lg:p-24 flex flex-col items-center text-center">
+                <h2 class="font-h2 text-2xl sm:text-3xl md:text-4xl text-primary mb-6 md:mb-8 max-w-2xl">Ready to discover your skin's perfect rhythm?</h2>
+                <p class="text-on-surface-variant mb-8 md:mb-12 max-w-lg text-sm md:text-base px-2">Take our Clinical Ritual Assessment to receive a personalized guide based on your unique skin profile and climate.</p>
+                <button class="rose-gold-gradient px-8 md:px-12 py-3 md:py-5 font-button text-secondary rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2 md:gap-3 text-sm md:text-base">Start Your Assessment <span class="material-symbols-outlined text-lg md:text-xl">auto_awesome</span></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-stone-50 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 px-5 sm:px-6 md:px-8 py-12 md:py-16">
+        <div class="space-y-4 md:space-y-6"><div class="text-lg md:text-xl font-h1 text-stone-900 dark:text-stone-100">Mayaa Beauty</div><p class="text-stone-500 dark:text-stone-400 text-xs md:text-sm font-body-md">Bridging the gap between clinical dermatology and holistic ritual for the modern individual.</p></div>
+        <div><h5 class="font-label-caps text-primary mb-4 md:mb-6 uppercase tracking-widest text-[10px]">Shop</h5><ul class="space-y-3 md:space-y-4 text-stone-500 dark:text-stone-400 text-xs md:text-sm"><li><a class="hover:text-secondary transition-colors" href="#">All Products</a></li><li><a class="hover:text-secondary transition-colors" href="#">Ritual Sets</a></li><li><a class="hover:text-secondary transition-colors" href="#">Best Sellers</a></li><li><a class="hover:text-secondary transition-colors" href="#">New Arrivals</a></li></ul></div>
+        <div><h5 class="font-label-caps text-primary mb-4 md:mb-6 uppercase tracking-widest text-[10px]">Support</h5><ul class="space-y-3 md:space-y-4 text-stone-500 dark:text-stone-400 text-xs md:text-sm"><li><a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a></li><li><a class="hover:text-secondary transition-colors" href="#">Terms of Service</a></li><li><a class="hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a></li><li><a class="hover:text-secondary transition-colors" href="#">FAQ</a></li></ul></div>
+        <div><h5 class="font-label-caps text-primary mb-4 md:mb-6 uppercase tracking-widest text-[10px]">Newsletter</h5><p class="text-stone-500 dark:text-stone-400 text-xs mb-3 md:mb-4">Join our community for ritual guides and early access.</p><div class="flex border-b border-stone-300 dark:border-stone-700 pb-2"><input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body-md px-0" placeholder="Email address" type="email"/><button class="text-secondary font-button uppercase text-[10px] tracking-widest">Join</button></div></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 py-6 md:py-8 border-t border-stone-100 dark:border-stone-800 text-center"><p class="text-stone-400 dark:text-stone-500 text-[9px] md:text-[10px] uppercase tracking-widest">© 2024 Mayaa Beauty. All rights reserved.</p></div>
+</footer>
+
+<script>
+    // Hamburger menu toggle functionality
+    (function() {
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (hamburger && mobileMenu) {
+            const toggleMenu = function(event) {
+                if (event) event.stopPropagation();
+                const isOpen = hamburger.classList.contains('is-open');
+                if (!isOpen) {
+                    hamburger.classList.add('is-open');
+                    mobileMenu.classList.add('open');
+                    hamburger.setAttribute('aria-expanded', 'true');
+                } else {
+                    hamburger.classList.remove('is-open');
+                    mobileMenu.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            };
+            
+            hamburger.addEventListener('click', toggleMenu);
+            
+            // Close menu when a link is clicked (better UX)
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('is-open');
+                    mobileMenu.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    })();
+</script>
+</body>
+</html>
